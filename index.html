@@ -133,6 +133,10 @@ button{cursor:pointer}
 /* STL import */
 .field select{width:100px;border:1px solid var(--line);border-radius:6px;padding:7px 6px;font-size:12px;color:var(--ink);background:#fff}
 #meshList{margin-bottom:6px}#meshList:empty{display:none}
+#meshList .path-row{grid-template-columns:14px minmax(0,1fr) auto 24px}
+#meshList .path-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.rf-rows.mb-row{flex-direction:column;align-items:stretch}.rf-rows.mb-row label{flex:none;justify-content:space-between}
+.sb2 .rf-rows.mb-row label input[type=number],.rf-rows label select{width:84px;flex:0 0 84px}
 .mesh-actions{flex-wrap:wrap;margin-top:8px}
 .btn.step{background:#277d78;color:#fff;border-color:#277d78;width:100%;margin-top:10px}.btn.step:hover{background:#1f6a66}
 body.dropping:after{content:"Drop STL file to import";position:fixed;inset:12px;z-index:50;border:3px dashed var(--accent);border-radius:14px;background:rgba(255,250,247,.85);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:750;color:#994d2e;pointer-events:none}
@@ -8165,8 +8169,8 @@ details.section>summary:focus-visible,.subsec>summary:focus-visible{outline:2px 
             </details>
 
             <details class="subsec">
-              <summary>Mesh check<span class="help" tabindex="0" role="note" aria-label="Help"><template><p><b>Mesh check</b> finds open edges, flipped or inside-out triangles, duplicates and holes.</p><p><b>Repair mesh</b> fixes the simple cases: welds vertices, removes degenerate and duplicate triangles, makes the orientation consistent, turns inside-out shells around and closes holes of up to 64 edges. Negative meshes must be watertight.</p></template></span></summary>
-              <div class="sb2"><div class="mb-text" id="meshHealth">—</div><button class="btn" id="meshRepair" style="width:100%;margin-top:6px" title="Weld vertices, remove degenerate and duplicate triangles, make the orientation consistent, turn inside-out shells around and fill small holes">Repair mesh</button><button class="btn" id="meshSimplify" style="width:100%;margin-top:6px" title="Reduce the number of triangles while keeping the shape">Simplify…</button></div>
+              <summary>Mesh check<span class="help" tabindex="0" role="note" aria-label="Help"><template><p><b>Mesh check</b> finds open edges, flipped or inside-out triangles, duplicates and holes.</p><p><b>Repair mesh</b> fixes the simple cases: welds vertices, removes degenerate and duplicate triangles, makes the orientation consistent, turns inside-out shells around and closes holes of up to 64 edges. Negative meshes must be watertight.</p><p><b>Refine mesh</b> splits each triangle and rounds off faceted curves. Edges sharper than the chosen angle stay sharp. Repair a broken mesh first.</p></template></span></summary>
+              <div class="sb2"><div class="mb-text" id="meshHealth">—</div><button class="btn" id="meshRepair" style="width:100%;margin-top:6px" title="Weld vertices, remove degenerate and duplicate triangles, make the orientation consistent, turn inside-out shells around and fill small holes">Repair mesh</button><button class="btn" id="meshSimplify" style="width:100%;margin-top:6px" title="Reduce the number of triangles while keeping the shape">Simplify…</button><div class="mb-row rf-rows" style="margin-top:10px"><label title="Each level splits every triangle into 4">Detail <select id="rfLevel"><option value="1">×4</option><option value="2" selected>×16</option><option value="3">×64</option></select></label><label title="Edges with a larger angle stay sharp. Raise it if a coarse circle stays faceted.">Sharp angle above (°) <input id="rfAngle" type="number" min="1" max="80" step="1" value="40"></label></div><button class="btn" id="meshRefine" style="width:100%;margin-top:6px" title="Add triangles and round off faceted curves">Refine mesh</button></div>
             </details>
 
             <details class="subsec">
@@ -8471,7 +8475,7 @@ details.section>summary:focus-visible,.subsec>summary:focus-visible{outline:2px 
     <div class="splitter" id="splitter" role="separator" aria-label="Resize 2D and 3D previews" aria-orientation="vertical" tabindex="0" title="Drag to resize the 2D and 3D previews"></div>
     <section class="panel viewport-panel" id="threePanel">
       <div class="panel-head"><span class="ph-title">03 / 3D preview<span class="help" tabindex="0" role="note" aria-label="Help"><template>
-          <p><b>Navigate.</b> Drag to orbit, scroll to zoom. The view is kept while you edit contours, Z / H or settings; <b>Reset view</b> (top right) returns to the default view. It also reframes automatically when you open an SVG or project, import an STL, or the first model appears.</p>
+          <p><b>Navigate.</b> Drag to orbit, scroll to zoom. Move the view with the middle or right mouse button, or hold Ctrl (⌘) or Shift while dragging. The view is kept while you edit contours, Z / H or settings; <b>Reset view</b> (top right) returns to the default view. It also reframes automatically when you open an SVG or project, import an STL, or the first model appears.</p>
           <p><b>Build order</b> (top left): the order in which the parts are added to the model. Top = added first. A negative (−) cuts everything above it; a positive (+) below it is added afterwards and fills the cut again. Drag the rows or use ▲ ▼. Finger scoops are not part of the order.</p>
           <p><b>Section</b> (top right): cut the model with a plane to look inside. Drag the orange arrow (or use the slider); the arrow points to the side that is cut away.</p>
         </template></span></span></div>
@@ -8501,10 +8505,10 @@ details.section>summary:focus-visible,.subsec>summary:focus-visible{outline:2px 
       </div>
     </section>
   </main>
-  <footer class="statusbar"><span id="status">Ready. SVG processing stays on this device.</span><span>© 2026 Christoph Peter · TOOLPATH 0.57 · <button type="button" class="about-link" id="aboutBtn" title="About this software, copyright, disclaimer and third-party licences">About &amp; disclaimer</button></span></footer>
+  <footer class="statusbar"><span id="status">Ready. SVG processing stays on this device.</span><span>© 2026 Christoph Peter · TOOLPATH 0.61 · <button type="button" class="about-link" id="aboutBtn" title="About this software, copyright, disclaimer and third-party licences">About &amp; disclaimer</button></span></footer>
   <div class="about-sheet" id="aboutSheet" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
     <div class="about-card">
-      <div class="about-head"><h3 id="aboutTitle">TOOLPATH – SVG to STL</h3><p>Version 0.57 (prototype)</p></div>
+      <div class="about-head"><h3 id="aboutTitle">TOOLPATH – SVG to STL</h3><p>Version 0.61 (prototype)</p></div>
       <div class="about-body" id="aboutBody" tabindex="0">
         <h4>Copyright</h4>
         <p>© 2026 Christoph Peter. All rights reserved. Unauthorised copying, redistribution or resale of this software is not permitted.</p>
@@ -10957,9 +10961,19 @@ function init3D(){
   function cameraUpdate(){phi=Math.max(.08,Math.min(Math.PI-.08,phi));camera.position.set(target.x+radius*Math.sin(phi)*Math.cos(theta),target.y+radius*Math.sin(phi)*Math.sin(theta),target.z+radius*Math.cos(phi));camera.lookAt(target);}
   cameraUpdate();
   const canvas=renderer.domElement;
-  canvas.addEventListener('pointerdown',e=>{if(state.secPointerDown&&state.secPointerDown(e))return;state.orbitDrag={x:e.clientX,y:e.clientY,theta,phi};canvas.setPointerCapture(e.pointerId);});
-  canvas.addEventListener('pointermove',e=>{if(state.secPointerMove&&state.secPointerMove(e))return;if(!state.orbitDrag)return;const dx=e.clientX-state.orbitDrag.x,dy=e.clientY-state.orbitDrag.y;theta=state.orbitDrag.theta-dx*.008;phi=state.orbitDrag.phi+dy*.008;cameraUpdate();});
+  canvas.addEventListener('pointerdown',e=>{
+    const pan=e.button===1||e.button===2||e.ctrlKey||e.metaKey||e.shiftKey;   // middle / right button, or a modifier key: move the view
+    if(!pan&&state.secPointerDown&&state.secPointerDown(e))return;
+    if(pan)e.preventDefault();
+    camera.updateMatrixWorld();
+    state.orbitDrag={x:e.clientX,y:e.clientY,theta,phi,pan,target:target.clone(),right:new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0),up:new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,1)};
+    canvas.setPointerCapture(e.pointerId);});
+  canvas.addEventListener('pointermove',e=>{const d=state.orbitDrag;if(!(d&&d.pan)&&state.secPointerMove&&state.secPointerMove(e))return;if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;
+    if(d.pan){const k=2*radius*Math.tan(camera.fov*Math.PI/360)/(canvas.clientHeight||1);target.copy(d.target).addScaledVector(d.right,-dx*k).addScaledVector(d.up,dy*k);}
+    else{theta=d.theta-dx*.008;phi=d.phi+dy*.008;}
+    cameraUpdate();});
   const endOrbit=()=>{if(state.secPointerUp&&state.secPointerUp())return;state.orbitDrag=null;};canvas.addEventListener('pointerup',endOrbit);canvas.addEventListener('pointercancel',endOrbit);
+  canvas.addEventListener('contextmenu',e=>e.preventDefault());canvas.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault();});   // no menu or auto-scroll
   canvas.addEventListener('wheel',e=>{e.preventDefault();radius=Math.max(20,Math.min(3000,radius*Math.exp(e.deltaY*.001)));cameraUpdate();},{passive:false});
   /** Resize the WebGL drawing buffer to the preview panel. Input: none. Output: none. Purpose: keep 3D rendering sharp after panel resizing. */
   const resize=()=>{const w=host.clientWidth||1,h=host.clientHeight||1;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);};
@@ -11479,7 +11493,7 @@ function renderMeshList(){
     const cb=document.createElement('input');cb.type='checkbox';cb.checked=m.include;cb.title='Include this mesh in the 3D view and in the STL / STEP export (a negative mesh: use it as cutter)';
     cb.addEventListener('change',()=>{m.include=cb.checked;rebuild3D(true);});
     const main=document.createElement('button');main.type='button';main.className='path-main';
-    const nm=document.createElement('span');nm.className='path-name';nm.textContent=m.name+(m.neg?' · negative':'');const sz=document.createElement('span');sz.className='path-size';
+    const nm=document.createElement('span');nm.className='path-name';nm.textContent=m.name+(m.neg?' · negative':'');nm.title=m.name;const sz=document.createElement('span');sz.className='path-size';
     const b=meshBounds(m);sz.textContent=[0,1,2].map(k=>(b.max[k]-b.min[k]).toFixed(1)).join(' × ')+' mm · '+m.tris.toLocaleString()+' tri';
     main.append(nm,sz);main.addEventListener('click',()=>{state.selMesh=m.id;renderMeshList();updateMeshEditor();rebuild3D(true);});
     const tg=document.createElement('div');tg.className='pn-toggle';tg.title='Positive (+): the mesh is part of the model and is exported. Negative (−): the mesh is subtracted from the extruded contours (a pocket in the shape of the mesh) and is not exported itself.';
@@ -12626,6 +12640,38 @@ function meshRepair(pos,opt){
   all.forEach(([a,b,c],i)=>{[a,b,c].forEach((v,k)=>{res[i*9+k*3]=V[v*3];res[i*9+k*3+1]=V[v*3+1];res[i*9+k*3+2]=V[v*3+2];});});
   return {pos:res,report:{degenerate,dups,flippedTris,invertedShells,holesFilled,holesSkipped}};
 }
+/** Remove back-to-back walls on flat planes and stitch the seam (split edges at points lying on them). */
+function removeWalls(pos){
+  const K=v=>Math.round(v*1e4),ids=new Map(),V=[];let T=[];
+  for(let i=0;i<pos.length;i+=9){const t=[0,3,6].map(o=>{const k=K(pos[i+o])+','+K(pos[i+o+1])+','+K(pos[i+o+2]);let v=ids.get(k);if(v===undefined){v=V.length;ids.set(k,v);V.push([pos[i+o],pos[i+o+1],pos[i+o+2]]);}return v;});if(new Set(t).size===3)T.push(t);}
+  const planes=new Map(),info=T.map(t=>{const [a,b,c]=t.map(v=>V[v]),u=b.map((x,k)=>x-a[k]),w=c.map((x,k)=>x-a[k]),n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],l=Math.hypot(...n);if(!l)return null;
+    const m=n.map(x=>x/l),s=Math.sign(m.find(x=>Math.abs(x)>0.01)),ax=[0,1,2].reduce((b,k)=>Math.abs(m[k])>Math.abs(m[b])?k:b,0);
+    const key=m.map(x=>Math.round(x*s*1e3)).join()+','+Math.round((m[0]*a[0]+m[1]*a[1]+m[2]*a[2])*s*1e3);
+    let p=planes.get(key);if(!p)planes.set(key,p={'1':[],'-1':[]});const q=[a,b,c].map(v=>v.filter((_,k)=>k!==ax));p[s].push(q);return {p,s,q};});
+  const inside=(x,y,q)=>{let lo=false,hi=false;for(let k=0;k<3;k++){const a=q[k],b=q[(k+1)%3],d=(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);if(d<-1e-6)lo=true;if(d>1e-6)hi=true;}return !(lo&&hi);};
+  let walls=0;T=T.filter((t,i)=>{const f=info[i];if(!f)return true;const other=f.p[-f.s];if(!other.length)return true;
+    const covered=[[1,1,1],[8,1,1],[1,8,1],[1,1,8]].every(c=>{const d=c[0]+c[1]+c[2],x=(c[0]*f.q[0][0]+c[1]*f.q[1][0]+c[2]*f.q[2][0])/d,y=(c[0]*f.q[0][1]+c[1]*f.q[1][1]+c[2]*f.q[2][1])/d;return other.some(q=>inside(x,y,q));});
+    if(covered)walls++;return !covered;});
+  for(let pass=0;pass<30;pass++){
+    const E=new Map();T.forEach((t,i)=>{for(let k=0;k<3;k++){const a=t[k],b=t[(k+1)%3],id=a<b?a+'_'+b:b+'_'+a;let e=E.get(id);if(!e)E.set(id,e={n:0,a,b,i});e.n++;}});
+    const bad=(a,b)=>E.get(a<b?a+'_'+b:b+'_'+a).n,ov=[...new Set([...E.values()].filter(e=>e.n!==2).flatMap(e=>[e.a,e.b]))],to=new Map();
+    for(let i=0;i<ov.length;i++)for(let j=i+1;j<ov.length;j++)if(!to.has(ov[i])&&!to.has(ov[j])&&Math.hypot(...V[ov[i]].map((x,k)=>x-V[ov[j]][k]))<0.002)to.set(ov[j],ov[i]);   // join near-identical points
+    const flap=t=>{const n=[0,1,2].map(k=>bad(t[k],t[(k+1)%3]));return n.includes(1)&&n.some(x=>x>2);};
+    const before=T.length;T=to.size?T.map(t=>t.map(v=>to.get(v)??v)).filter(t=>new Set(t).size===3):T.filter(t=>!flap(t));
+    if(to.size||T.length!==before)continue;
+    const open=[...E.values()].filter(e=>e.n===1),pts=[...new Set(open.flatMap(e=>[e.a,e.b]))].sort((a,b)=>V[a][0]-V[b][0]),used=new Set(),add=[];let changed=0;
+    for(const e of open){if(used.has(e.i))continue;const A=V[e.a],B=V[e.b],d=B.map((x,k)=>x-A[k]),l2=d[0]**2+d[1]**2+d[2]**2,x0=Math.min(A[0],B[0])-0.002,x1=Math.max(A[0],B[0])+0.002;
+      let lo=0,hi=pts.length;while(lo<hi){const m=(lo+hi)>>1;if(V[pts[m]][0]<x0)lo=m+1;else hi=m;}
+      const on=[];for(let j=lo;j<pts.length&&V[pts[j]][0]<=x1;j++){const v=pts[j];if(v===e.a||v===e.b)continue;const w=V[v].map((x,k)=>x-A[k]),h=(w[0]*d[0]+w[1]*d[1]+w[2]*d[2])/l2;
+        if(h>0&&h<1&&Math.hypot(w[0]-h*d[0],w[1]-h*d[1],w[2]-h*d[2])<0.002)on.push([h,v]);}
+      if(!on.length)continue;on.sort((a,b)=>a[0]-b[0]);
+      const c=T[e.i].find(v=>v!==e.a&&v!==e.b),chain=[e.a,...on.map(o=>o[1]),e.b];T[e.i]=null;used.add(e.i);changed++;
+      for(let j=0;j+1<chain.length;j++)if(chain[j]!==c&&chain[j+1]!==c)add.push([chain[j],chain[j+1],c]);}
+    T=T.filter(Boolean).concat(add);if(!changed)break;
+  }
+  const out=new Float32Array(T.length*9);T.forEach((t,i)=>t.forEach((v,k)=>out.set(V[v],i*9+k*3)));
+  return {pos:out,walls};
+}
 /** One-line text for the result of meshAudit. */
 function meshAuditText(a){
   const bad=[];
@@ -12834,7 +12880,7 @@ function smSync(){
 }
 function smInit(){
   const later=()=>{smSync();$('smApply').disabled=true;clearTimeout(sm.timer);sm.timer=setTimeout(smRun,350);};
-  $('meshSimplify').addEventListener('click',smOpen);$('smLvl').addEventListener('input',()=>{sm.custom=null;$('smModeLvl').checked=true;later();});
+  $('meshSimplify').addEventListener('click',smOpen);$('meshRefine').addEventListener('click',refineSelectedMesh);$('smLvl').addEventListener('input',()=>{sm.custom=null;$('smModeLvl').checked=true;later();});
   $('smPct').addEventListener('input',()=>{$('smModePct').checked=true;later();});
   $('smNum').addEventListener('input',()=>{const v=Number($('smNum').value);if(!(v>=1&&v<=100))return;$('smModePct').checked=true;$('smPct').value=v;later();});
   $('smNum').addEventListener('change',()=>{$('smNum').value=+Number($('smPct').value).toFixed(2);});
@@ -12844,6 +12890,96 @@ function smInit(){
   $('smApply').addEventListener('click',()=>{const m=sm.m,src=sm.src,out=sm.out;if(!out)return;setMeshPos(m,out);m._orig=out===src?null:src;smClose();renderMeshList();updateMeshEditor();rebuild3D(true);
     setStatus(`${m.name}: ${m.tris.toLocaleString()} triangles.`+(m.open?` ${m.open} open edge(s).`:' Watertight.'),m.open?'error':'good');});
   document.addEventListener('keydown',e=>{if(!$('smSheet').classList.contains('open'))return;e.stopPropagation();if(e.key==='Escape'){e.preventDefault();smClose();}},true);
+}
+
+/* ---------- v0.58: mesh refinement (curved subdivision with sharp edges) ---------- */
+/** Split every triangle into 4 and place the new points on the curve. Inputs: pos (9 floats per triangle), crease (degrees; sharper edges stay sharp). Output: Float32Array. */
+function refineCore(pos,crease){
+  let lo=Infinity,hi=-Infinity;for(const v of pos){if(v<lo)lo=v;if(v>hi)hi=v;}
+  const tol=(hi-lo)*1e-7||1e-9,ids=new Map(),V=[],F=[],N=[],A=[],E=new Map();
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const unit=a=>{const l=Math.hypot(a[0],a[1],a[2]);return l?[a[0]/l,a[1]/l,a[2]/l]:[0,0,0];};
+  const raw=[];for(let i=0;i<pos.length;i+=9){const f=[];for(let j=i;j<i+9;j+=3){const k=Math.round(pos[j]*1e4)+','+Math.round(pos[j+1]*1e4)+','+Math.round(pos[j+2]*1e4);let n=ids.get(k);if(n===undefined){n=V.length;ids.set(k,n);V.push([pos[j],pos[j+1],pos[j+2]]);}f.push(n);}raw.push(f);}
+  const key=(a,b)=>a<b?a+'_'+b:b+'_'+a,len=(a,b)=>Math.hypot(...sub(V[a],V[b]));
+  const W=V.map((_,i)=>i),find=x=>{while(W[x]!==x){W[x]=W[W[x]];x=W[x];}return x;};
+  for(const f of raw)for(let k=0;k<3;k++){const a=find(f[k]),b=find(f[(k+1)%3]);if(a!==b&&len(a,b)<0.002)W[b]=a;}   // needles
+  for(const f of raw){const g=f.map(find);if(g[0]!==g[1]&&g[1]!==g[2]&&g[0]!==g[2])F.push(g);}
+  for(let pass=0;pass<6;pass++){   // flat slivers: flip the long edge
+    const M=new Map(),used=new Set();let changed=0;
+    F.forEach((f,t)=>{for(let k=0;k<3;k++)M.set(f[k]+'>'+f[(k+1)%3],t);});
+    for(let t=0;t<F.length;t++){if(used.has(t))continue;const f=F[t],l=[0,1,2].map(k=>len(f[k],f[(k+1)%3])),k=l.indexOf(Math.max(...l));
+      if(Math.hypot(...cross(sub(V[f[1]],V[f[0]]),sub(V[f[2]],V[f[0]])))/l[k]>=0.001)continue;
+      const a=f[k],b=f[(k+1)%3],c=f[(k+2)%3],u=M.get(b+'>'+a);if(u===undefined||used.has(u))continue;
+      const d=F[u].find(v=>v!==a&&v!==b);if(d===c||M.has(c+'>'+d)||M.has(d+'>'+c))continue;
+      F[t]=[b,c,d];F[u]=[c,a,d];used.add(t).add(u);changed++;}
+    if(!changed)break;}
+  for(const f of F){const c=cross(sub(V[f[1]],V[f[0]]),sub(V[f[2]],V[f[0]]));N.push(unit(c));A.push(Math.hypot(...c)/2);}
+  F.forEach((f,t)=>{for(let k=0;k<3;k++){const id=key(f[k],f[(k+1)%3]);let e=E.get(id);if(!e)E.set(id,e={a:f[k],b:f[(k+1)%3],t:[]});e.t.push(t);}});
+  const root=(p,x)=>{while(p[x]!==x){p[x]=p[p[x]];x=p[x];}return x;},join=(p,a,b)=>{p[root(p,a)]=root(p,b);};
+  const cosC=Math.cos(crease*Math.PI/180),flat=F.map((_,i)=>i),grp=Array.from({length:F.length*3},(_,i)=>i),corner=(t,v)=>t*3+F[t].indexOf(v);
+  for(const e of E.values()){e.sharp=true;if(e.t.length!==2)continue;const [s,t]=e.t,d=dot(N[s],N[t]);
+    if(d>0.999998)join(flat,s,t);
+    if(d>=cosC){e.sharp=false;for(const v of [e.a,e.b])join(grp,corner(s,v),corner(t,v));}}
+  const R=F.map((_,t)=>root(flat,t)),RN=new Map(),RV=new Map(),RE=new Map();
+  F.forEach((f,t)=>{const r=R[t];let n=RN.get(r);if(!n){RN.set(r,n=[0,0,0]);RV.set(r,new Set());RE.set(r,[]);}for(let k=0;k<3;k++){n[k]+=N[t][k]*A[t];RV.get(r).add(f[k]);}});
+  for(const [r,n] of RN)RN.set(r,unit(n));
+  const WC=new Map(),width=(r,d)=>{let a=Infinity,b=-Infinity;for(const v of RV.get(r)){const x=dot(V[v],d);if(x<a)a=x;if(x>b)b=x;}return b-a;};
+  const edgeN=(r,s)=>{const id=key(r,s);let n=WC.get(id);if(n)return n;const p=RN.get(r),q=RN.get(s),t=unit(cross(p,q)),x=width(r,unit(cross(p,t))),y=width(s,unit(cross(q,t)));
+    n=x>3*y?p:y>3*x?q:unit([p[0]+q[0],p[1]+q[1],p[2]+q[2]]);WC.set(id,n);return n;};   // a wide flat face stays flat
+  for(const e of E.values()){if(e.sharp||e.t.length!==2)continue;const r=R[e.t[0]],s=R[e.t[1]];if(r===s)continue;const n=edgeN(r,s);RE.get(r).push([e.a,e.b,n]);RE.get(s).push([e.a,e.b,n]);}
+  const segD=(p,a,b)=>{const d=sub(V[b],V[a]),w=sub(V[p],V[a]),h=Math.max(0,Math.min(1,dot(w,d)/(dot(d,d)||1)));return [Math.hypot(w[0]-h*d[0],w[1]-h*d[1],w[2]-h*d[2]),[V[a][0]+h*d[0],V[a][1]+h*d[1],V[a][2]+h*d[2]]];};
+  const G=new Map();F.forEach((f,t)=>f.forEach((v,k)=>{const g=root(grp,t*3+k);let m=G.get(g);if(!m)G.set(g,m={v,r:new Set()});m.r.add(R[t]);}));
+  const GN=new Map(),move=new Map();
+  for(const [r,l] of RE){const n=RN.get(r);if(l.length&&l.every(x=>dot(x[2],n)>0.99999))RE.set(r,[]);}   // flat face: no need to search its border
+  for(const [g,m] of G){const n=[0,0,0];
+    for(const r of m.r){const best=new Map();   // nearest border to each neighbouring direction
+      for(const [a,b,en] of RE.get(r)){const [d,foot]=segD(m.v,a,b),o=best.get(en);if(!o||d<o[0])best.set(en,[d,foot]);}
+      const near=[...best].sort((x,y)=>x[1][0]-y[1][0]).slice(0,2),on=near.filter(x=>x[1][0]<0.002);
+      const use=on.length?on.map(x=>[x[0],1]):near.map(([en,[d]])=>[en,1/d]);
+      if(m.r.size===1&&near.length===2&&!on.length){   // point inside a facet: lift it onto the curve
+        const [[p,[d1,f1]],[q,[d2,f2]]]=near,w=Math.hypot(...sub(f2,f1)),th=Math.acos(Math.max(-1,Math.min(1,dot(p,q)))),sg=Math.sign(dot(sub(q,p),sub(f2,f1)));
+        const h=sg*2*w*Math.tan(th/4)*d1*d2/((d1+d2)**2),mv=move.get(m.v)||[0,0,0];if(w<=1.5*(d1+d2))move.set(m.v,mv.map((x,k)=>x+h*RN.get(r)[k]));}
+      if(!use.length)use.push([RN.get(r),1]);
+      const tot=use.reduce((a,x)=>a+x[1],0);for(const [en,w] of use)for(let k=0;k<3;k++)n[k]+=en[k]*w/tot;}
+    GN.set(g,unit(n));}
+  for(const [v,mv] of move)V[v]=V[v].map((x,k)=>x+mv[k]);
+  const normal=(t,v)=>GN.get(root(grp,corner(t,v)));
+  for(const e of E.values()){
+    const P=V[e.a],Q=V[e.b],mid=[(P[0]+Q[0])/2,(P[1]+Q[1])/2,(P[2]+Q[2])/2];
+    if(e.t.length===2){
+      const L=Math.hypot(...sub(Q,P)),off=[0,0,0];let ok=true;
+      for(const [v,w] of [[e.a,e.b],[e.b,e.a]]){
+        const d=unit(sub(V[w],V[v]));let u;
+        if(e.sharp){u=cross(normal(e.t[0],v),normal(e.t[1],v));u=Math.hypot(...u)<0.2?d:unit(u);if(dot(u,d)<0)u=[-u[0],-u[1],-u[2]];}
+        else{const n=normal(e.t[0],v),h=dot(d,n);u=unit([d[0]-h*n[0],d[1]-h*n[1],d[2]-h*n[2]]);}
+        const c=dot(u,d);if(c<0.6){ok=false;break;}
+        for(let k=0;k<3;k++)off[k]+=L/4*u[k]/(1+c);
+      }
+      if(ok)for(let k=0;k<3;k++)mid[k]+=off[k];
+    }
+    e.flat=[(P[0]+Q[0])/2,(P[1]+Q[1])/2,(P[2]+Q[2])/2];e.m=V.length;V.push(mid);
+  }
+  for(let again=true;again;){again=false;
+    F.forEach(([a,b,c],t)=>{const es=[E.get(key(a,b)),E.get(key(b,c)),E.get(key(c,a))],[x,y,z]=es.map(e=>e.m),ref=unit([0,1,2].reduce((q,k)=>{const n=normal(t,[a,b,c][k]);return [q[0]+n[0],q[1]+n[1],q[2]+n[2]];},[0,0,0]));
+      const bad=[[a,x,z],[x,b,y],[z,y,c],[x,y,z]].some(([i,j,k])=>dot(unit(cross(sub(V[j],V[i]),sub(V[k],V[i]))),ref)<0.7);
+      if(bad)for(const e of es)if(!e.done){e.done=true;V[e.m]=e.flat;again=true;}});}
+  const out=new Float32Array(F.length*36);let o=0;
+  for(const [a,b,c] of F){const ab=E.get(key(a,b)).m,bc=E.get(key(b,c)).m,ca=E.get(key(c,a)).m;
+    for(const v of [a,ab,ca,ab,b,bc,ca,bc,c,ab,bc,ca]){out.set(V[v],o);o+=3;}}
+  return out;
+}
+async function refineSelectedMesh(){
+  const m=selMeshObj();if(!m)return;
+  const levels=Number($('rfLevel').value),crease=Math.max(1,Math.min(80,Number($('rfAngle').value)||40)),before=m.pos.length/9;
+  if(before*4**levels>2e6){setStatus(`Too many triangles (${(before*4**levels).toLocaleString()}). Choose a lower level or simplify first.`,'error');return;}
+  setStatus(`Refining ${m.name} …`);await tick();
+  try{let p=m.pos;for(let i=0;i<levels;i++)p=refineCore(p,crease);
+    const x=meshAudit(m.pos),y=meshAudit(p),f=2**levels;
+    if(y.nonManifold>x.nonManifold*f||y.open>x.open*f){setStatus(`${m.name}: not applied, refining would damage the mesh (${meshAuditText(y)}). Try "Repair mesh" first or another angle.`,'error');return;}
+    setMeshPos(m,p);m._orig=null;renderMeshList();updateMeshEditor();rebuild3D(true);
+    setStatus(`${m.name}: ${before.toLocaleString()} → ${m.tris.toLocaleString()} triangles. Undo (Ctrl+Z) to try other settings.`,'good');
+  }catch(e){setStatus('Refine failed: '+e.message,'error');}
 }
 
 /* ---------- v0.56: macros (recorded or imported sequences of panel actions) ---------- */
@@ -12950,9 +13086,11 @@ async function repairSelectedMesh(){
   const m=selMeshObj();if(!m)return;
   setStatus(`Repairing ${m.name} …`);await tick();
   try{
-    const r=meshRepair(m.pos),rp=r.report;setMeshPos(m,r.pos);
+    let r=meshRepair(m.pos),walls=0;const w=removeWalls(m.pos),r2=meshRepair(w.pos),score=x=>{const a=meshAudit(x);return a.open+a.nonManifold;};
+    if(score(r2.pos)<score(r.pos)){r=r2;walls=w.walls;}
+    const rp=r.report;setMeshPos(m,r.pos);
     renderMeshList();updateMeshEditor();rebuild3D(true);
-    const a=meshAuditCached(m),did=[];
+    const a=meshAuditCached(m),did=[];if(walls)did.push(walls+' internal wall triangle(s) removed');
     if(rp.degenerate)did.push(rp.degenerate+' degenerate triangle(s) removed');if(rp.dups)did.push(rp.dups+' duplicate(s) removed');if(rp.flippedTris)did.push(rp.flippedTris+' triangle(s) re-oriented');
     if(rp.invertedShells)did.push(rp.invertedShells+' inside-out shell(s) turned around');if(rp.holesFilled)did.push(rp.holesFilled+' hole(s) filled');
     setStatus(`${m.name}: ${did.join(', ')||'nothing to change'}. Now: ${meshAuditText(a)}.`+(rp.holesSkipped?` ${rp.holesSkipped} large or complex hole(s) were left open.`:''),a.ok?'good':'error');
